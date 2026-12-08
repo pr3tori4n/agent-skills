@@ -54,7 +54,10 @@ If the prompt is made with a single repo context, use that as the repo and don't
 - **Score**: Is the code as written ready to merge? Ready or Not Ready.
   - Not Ready if any AC is Not Met or there are any P0 or P1 issues.
 - **AC Coverage**: List each criterion as Met or Not Met, with a one-line reason. Mark it Met when the required behavior works, even if the implementation has quality problems. Record quality problems in delivered code (edge cases, weak tests, style) under Issues with their own severity, not here.
-- **Issues**: Sorted by severity, each with a `file:line` reference:
+- **Issues**: A bulleted list sorted by severity, P0 first. Write each issue in plain language as three parts, the problem, its impact, and the fix, and give it a severity label and a `file:line` reference. For example:
+  - **P1** [Security] `src/handler.ts:42`: The Lambda role grants `dynamodb:*` on all tables. A bug or compromised dependency could read or delete any table in the account. Limit the policy to `GetItem` and `PutItem` on the orders table.
+
+  Severity levels:
   - **P0**: Must fix before merge. Critical impact issue that cannot hit production. An exploitable security issue, data loss or corruption, or an AC not met.
   - **P1**: Should fix before merge. A high impact issue. A bug outside the AC, , over-broad permissions, PII in logs, or breaking a documented project rule. Unnecessary complexity that requires a re-write.
   - **P2**: Should fix, can be a follow-up. Issue of moderate impact, not business critical. Missing tests for the main behavior an AC describes (e.g., the AC adds login and there are no login tests). Weak or low-value tests, unnecessary complexity that can be iterated on, unrelated changes in the branch. An issue that pre-dates this branch - even if it under other circumstances would be rated higher severity.
