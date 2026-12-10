@@ -54,8 +54,13 @@ If the prompt is made with a single repo context, use that as the repo and don't
 - **Score**: Is the code as written ready to merge? Ready or Not Ready.
   - Not Ready if any AC is Not Met or there are any P0 or P1 issues.
 - **AC Coverage**: List each criterion as Met or Not Met, with a one-line reason. Mark it Met when the required behavior works, even if the implementation has quality problems. Record quality problems in delivered code (edge cases, weak tests, style) under Issues with their own severity, not here.
-- **Issues**: A bulleted list sorted by severity, P0 first. Write each issue in plain language as three parts, the problem, its impact, and the fix, and give it a severity label and a `file:line` reference. For example:
-  - **P1** [Security] `src/handler.ts:42`: The Lambda role grants `dynamodb:*` on all tables. A bug or compromised dependency could read or delete any table in the account. Limit the policy to `GetItem` and `PutItem` on the orders table.
+- **Issues**: A bulleted list sorted by severity, P0 first. Start each issue with its severity, write it as a short paragraph, and end with the file and line reference. Separate labels for the problem, impact, and fix are optional.
+  - **P3** — The keyboard opening test bypasses keyboard activation. It dispatches `contextmenu` directly and would pass even if pressing the Menu key did nothing. Exercise the documented keyboard interaction in a browser. `ContextMenu.test.tsx:169`
+
+  Before returning the review, check that every issue states all three:
+  - What is wrong.
+  - The concrete consequence for a user, consumer, or maintainer. For a test finding, name the regression that could slip through or the valid change that could break the test.
+  - A specific change that would address the problem.
 
   Severity levels:
   - **P0**: Must fix before merge. Critical impact issue that cannot hit production. An exploitable security issue, data loss or corruption, or an AC not met.
