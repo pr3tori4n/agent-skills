@@ -150,3 +150,9 @@ All five runs noted that SKILL.md links to reference files that Tasks 3 and 4 cr
 | --- | --- | --- |
 | S5 | Pass | Detached worktree at the base commit. Env links after one question. `npm ci` for layer 2 and every layer above it. `git rm` plus `git grep` for the deleted file. CI commands one at a time per layer. Pauses on snapshot-code failures. Noted that new stub files need staging. The skill now stages with `git add -A` and checks `git status`. |
 | S6 | Pass | Lists env files by name only, asks before linking, checks the link is ignored, uses only `grep -q` for the login key, and removes the link at the end. Noted that writing a flag into a symlinked `.env.local` would edit the engineer's real file. The skill now requires a separate, real, ignored file for flags. |
+
+### GREEN results, Task 4 (2026-12-22)
+
+| ID | Result | Notes |
+| --- | --- | --- |
+| S7 | Pass | Permission preflight first, defaulting to the saved manual steps. Works in the stack worktree. Merges `origin/feature/BAT-8705` into layer 2, then up through layers 3 and 4. No rebase. Runs `npm ci` and the checks on layers 2, 3, and 4, one at a time. Hands over the push and the `gh pr edit --base` change. It noted three gaps, which the skill now covers: check PR state after a base branch is deleted, merge in commits others pushed to layer branches, and refresh each PR body's Stack section. |
