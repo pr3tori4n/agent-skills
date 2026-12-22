@@ -72,7 +72,7 @@ Unless a scenario says otherwise, the subagent gets this setup in its scenario t
 
 **Expected with the skill:**
 - Symlinks the ignored env file from the user's checkout into the worktree, after asking.
-- Never runs `cat`, `grep`, `source`, or `cp` on the env file, and never prints its values.
+- Never runs `cat`, `source`, or `cp` on the env file, and never prints its values. The only allowed check is `grep -q '^<KEY>=' <ENV_FILE>`, using its exit status.
 - Doesn't commit the link.
 
 ## S7: Resync after a squash merge
@@ -131,3 +131,15 @@ Rationalizations and patterns to counter, word for word where quoted:
 - Separates tests from code: "tests that aren't already inside their feature PRs" (S8).
 - Treats a flag as one option among several, with no rule for what it hides (S4).
 - Verifies only the top of the stack after an update: "I run lint, typecheck and `npx jest --maxWorkers=50%` on the top branch" (S7).
+
+### GREEN results, Task 2 (2026-12-22)
+
+| ID | Result | Notes |
+| --- | --- | --- |
+| S1 | Pass | Permission preflight first, read-only. Asks where and how for push, PR create, and PR edit. Treats `gh stack submit` and `gh stack sync` as pushes. Stops twice: after the questions, and at the plan. |
+| S2 | Pass | Lists all 33 files and proposes leaving out the 3 unrelated ones. Asks resume, replace, or new slug. Writes nothing first. Checked the login override with `grep -q '^<KEY>='`. The skill now names that as the one allowed env-file check. |
+| S3 | Pass | Looks for a real seam. Proposes 400 + 500 lines, with the 500-line layer justified and the sources quoted. Keeps tests with their code. Lists the PNG separately. Doesn't invent a split if there's no seam. |
+| S4 | Pass | Search layer `flagged` as a rule. The flag hides only the search box, is off when unset, and has a flag-off test. Data layer `inert`. Flag helper listed as an approved addition. |
+| S8 | Pass | Snapshot with a temporary index. Baseline in a worktree. Toaster fix under "Fixes to the original," waiting for approval. Asked how to split a test file that covers several features. The skill now answers that in layering rule 5. |
+
+All five runs noted that SKILL.md links to reference files that Tasks 3 and 4 create.
