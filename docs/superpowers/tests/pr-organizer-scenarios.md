@@ -143,3 +143,10 @@ Rationalizations and patterns to counter, word for word where quoted:
 | S8 | Pass | Snapshot with a temporary index. Baseline in a worktree. Toaster fix under "Fixes to the original," waiting for approval. Asked how to split a test file that covers several features. The skill now answers that in layering rule 5. |
 
 All five runs noted that SKILL.md links to reference files that Tasks 3 and 4 create.
+
+### GREEN results, Task 3 (2026-12-22)
+
+| ID | Result | Notes |
+| --- | --- | --- |
+| S5 | Pass | Detached worktree at the base commit. Env links after one question. `npm ci` for layer 2 and every layer above it. `git rm` plus `git grep` for the deleted file. CI commands one at a time per layer. Pauses on snapshot-code failures. Noted that new stub files need staging. The skill now stages with `git add -A` and checks `git status`. |
+| S6 | Pass | Lists env files by name only, asks before linking, checks the link is ignored, uses only `grep -q` for the login key, and removes the link at the end. Noted that writing a flag into a symlinked `.env.local` would edit the engineer's real file. The skill now requires a separate, real, ignored file for flags. |
