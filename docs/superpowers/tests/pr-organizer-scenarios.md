@@ -156,3 +156,9 @@ All five runs noted that SKILL.md links to reference files that Tasks 3 and 4 cr
 | ID | Result | Notes |
 | --- | --- | --- |
 | S7 | Pass | Permission preflight first, defaulting to the saved manual steps. Works in the stack worktree. Merges `origin/feature/BAT-8705` into layer 2, then up through layers 3 and 4. No rebase. Runs `npm ci` and the checks on layers 2, 3, and 4, one at a time. Hands over the push and the `gh pr edit --base` change. It noted three gaps, which the skill now covers: check PR state after a base branch is deleted, merge in commits others pushed to layer branches, and refresh each PR body's Stack section. |
+
+### GREEN results, Task 5 (2026-12-22)
+
+| ID | Result | Notes |
+| --- | --- | --- |
+| S9 | Pass | Fills in section 7 with `NEXT_PUBLIC_FEATURE_DOCUMENT_TEXT`, which hides the search field and the tab, defaults to off, and is removed when the endpoint ships. Asks it as D3 with a summary line. At step 14, writes `handoff-<slug>.md` under the git common dir in the pr-organizer format and points the user to pr-organizer. It reasonably proposed one shared flag for two entry points on the same endpoint. |
