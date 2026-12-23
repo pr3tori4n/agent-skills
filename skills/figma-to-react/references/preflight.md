@@ -25,6 +25,7 @@ The message has exactly these parts:
    - Fixed sizes: 4 fixed widths on layout frames, covered in D3.
    - Tokens: 2 values off-token. I'll use the nearest tokens and log them in the design confirmation table.
    - Data and behavior: no schema found, covered in D4.
+   - Release state: 1 flag for UI that depends on the unbuilt endpoint, covered in D5.
 3. The questions, numbered `D1`, `D2`, and so on. Put the questions that block the most work first.
 4. One line saying you'll wait for answers before writing the affected code.
 
@@ -121,6 +122,17 @@ List conflicts between Figma and the application's tokens or global settings, wi
 | Interactions | The outcome of each interaction in the written requirements, and any placeholder handler you propose. |
 
 **Question when:** the contract or data source is unclear, or no schema exists (ask about the proposed contract before you create fixtures); updates after the first fetch may matter; a dynamic value's supported values, source, or fallback isn't stated; or an interaction has no stated outcome.
+
+### 7. Release state
+
+List each part of the UI that users would see before something it depends on has shipped, such as a backend endpoint that only a dev fixture stands in for. Each one needs a flag, so the work can merge without showing users a broken or empty feature. Name one flag per feature, following the application's env-var convention, such as `NEXT_PUBLIC_FEATURE_<NAME>`.
+
+| Flag | Entry points it hides | Default | Remove when |
+| --- | --- | --- | --- |
+
+The flag hides the entry points, such as a search field, a tab, or a button, not the logic beneath them. It's off when unset. Register it the way the application registers env vars.
+
+**Question when:** the list has any rows. Ask one question that names each flag, the entry points it hides, and what triggers its removal.
 
 ## Red flags
 

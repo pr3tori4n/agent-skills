@@ -20,6 +20,7 @@
 - Implement the load rules and interaction outcomes described in the written specifications or acceptance criteria. Use the applicable existing application behavior when updating a view. Figma provides visual states and layout. Use the written requirements for business rules, side effects, and state transitions.
 - On load, use the supplied data or the established source for the view. If neither is available and a mock was agreed in preflight, use a temporary dataset shaped by the existing or agreed API contract. Keep the fixture separate from data access so it can be replaced once the user supplies the real dataset or source.
 - Resolve unspecified interaction outcomes in preflight. Preserve existing behavior and implement any agreed temporary handler as a clearly identified placeholder. Record what will replace it in the handoff.
+- Gate each entry point listed in the release state section of the [preflight record](preflight.md#7-release-state) behind its agreed flag. Gate the entry point, not the logic beneath it, so tests still exercise the logic. Add one test for each flagged entry point that shows it's absent with the flag off.
 
 ## Tests
 
