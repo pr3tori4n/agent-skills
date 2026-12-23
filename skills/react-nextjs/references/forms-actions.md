@@ -36,9 +36,16 @@ A submit button in a child component can read the enclosing form's state with `u
 
 Disabling the button stops most repeat submits but not all of them. Make the server operation safe to repeat where it matters, for example with an idempotency key.
 
-## Validate on the server and return field errors
+## Validate where the data is written, and return field errors
 
-Client validation is for fast feedback. The server must validate every field again, because anyone can call the action directly. Return errors as data keyed by field name instead of throwing, so the form can show each one next to its field and keep what the user typed.
+Client validation is for fast feedback. The authoritative check belongs to whatever writes the data, because anyone can call that code directly, whether or not your form allows the input. Check the project's `AGENTS.md`, `CLAUDE.md`, or existing actions to see where that is:
+
+- **The Next.js server writes the data,** for example to its own database. Validate every field in the server action or route handler.
+- **A separate backend API writes the data,** such as a service in another repository. The backend owns validation. The server action or client mutation sends the request and maps the API's validation errors onto the form fields. Don't copy the backend's business rules into the Next.js layer, where they drift out of date. Checks that only shape the request, such as parsing a number, are fine.
+
+Either way, return errors as data keyed by field name instead of throwing, so the form can show each one next to its field and keep what the user typed.
+
+**When the Next.js server writes the data:**
 
 ```ts
 'use server'
@@ -56,7 +63,25 @@ export async function placeBid(_prev: BidState, formData: FormData): Promise<Bid
 }
 ```
 
-Throw only for unexpected failures, which the nearest error boundary handles. Authenticate inside the action. See "Authenticate inside every server action and route handler" in [server-data.md](server-data.md).
+**When a backend API writes the data:**
+
+```ts
+'use server'
+
+export async function placeBid(_prev: BidState, formData: FormData): Promise<BidState> {
+  const amount = String(formData.get('amount') ?? '')
+  const response = await bidsApi.post('/bids', { listingId: formData.get('listingId'), amount })
+  if (response.status === 400 || response.status === 422) {
+    return { errors: toFieldErrors(await response.json()), values: { amount } }
+  }
+  if (!response.ok) throw new Error(`Placing the bid failed with status ${response.status}`)
+  return {}
+}
+```
+
+Map the API's error format to field errors in one shared utility, such as `toFieldErrors`, so every form reads the backend's errors the same way. If the API returns errors that don't name a field, show them at the top of the form.
+
+Throw only for unexpected failures, which the nearest error boundary handles. Authenticate inside the action even when the backend also checks, so the action can't be used to reach the API on someone else's behalf. See "Authenticate inside every server action and route handler" in [server-data.md](server-data.md).
 
 ## Connect each error to its field
 

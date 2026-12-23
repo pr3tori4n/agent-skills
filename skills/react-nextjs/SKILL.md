@@ -101,7 +101,7 @@ Details: [references/app-router.md](references/app-router.md)
 ## Forms and actions
 
 - Read pending state from the form action or mutation, and disable the submit button while it's pending.
-- Validate on the server. Return field errors and show them next to their fields with `aria-invalid` and `aria-describedby`.
+- Validate where the data is written: in the server action when the Next.js server writes it, or in the backend API when a separate service does. Follow the project's conventions. Return field errors and show them next to their fields with `aria-invalid` and `aria-describedby`.
 - Show a value as saved only after the server confirms it. Use `useOptimistic` for a visible pending value.
 
 Details: [references/forms-actions.md](references/forms-actions.md)
